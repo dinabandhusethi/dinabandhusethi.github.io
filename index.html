@@ -459,6 +459,7 @@ text.spc{opacity:.5}tr.spr{opacity:.6}.spn{margin:0 0 18px;max-width:none}
 .per{margin:6px 0 10px}
 
 .gm{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.gc{background:#ffffff08;border:1px solid #2a3447;border-radius:12px;padding:10px 10px 6px;color:var(--color-fg);font:inherit;text-align:left;cursor:pointer;min-width:0}.gc:hover{border-color:#6fe9ff}.gc.me{border-color:#6fe9ff;box-shadow:0 0 0 1px #6fe9ff}.gc.sp{opacity:.55}.gc b{font-size:14px}.gc svg{display:block;width:100%;height:auto}.gc text{font-size:11px;fill:#8ea3b8;font-family:var(--font-anthropic-sans)}
+.xj{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;scroll-margin-top:14px;margin-bottom:14px}.xj h3{margin:0;font-size:20px}.xj button{background:#1a2231;border:1px solid #33415a;color:var(--color-fg);border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}.xj button:hover{border-color:#6fe9ff}
 </style></head><body>
 <div class="sfm">
 <header style="display:flex;flex-direction:column;gap:10px">
@@ -583,6 +584,7 @@ text.spc{opacity:.5}tr.spr{opacity:.6}.spn{margin:0 0 18px;max-width:none}
 <p class="src">Money: actual spending in 2021-22 and 2024-25, and the budget for 2026-27. Price rise is all-India consumer inflation. Results: NITI Aayog SDG India Index scores for 2020-21 and 2023-24; for a group of states, the middle state’s score. NITI Aayog changed some indicators between the two years, so read small changes with care.</p></div>
 <div data-lv="group">
 <div class="sfm-fig"><h3>Table 10. Direction of travel: <span data-draw="d_n"></span></h3><div class="leg"><span><b class="up">▲</b> larger share of spending</span><span><b class="dn">▼</b> smaller share</span><span><b class="fl">■</b> little change (under 0.3 points)</span><span><b class="un">?</b> cannot tell from published lists</span><span><i style="background:#1f6f5c"></i>results gained at least 3 points more than India</span><span><i style="background:#74314a"></i>at least 3 points less</span></div><div class="sfm-scroll"><table class="dirt"><thead data-draw="d_th"></thead><tbody data-draw="d_tb"></tbody></table></div><p class="src">Each cell shows the change in share of spending (percentage points, 2021-22 to 2024-25), then the results score for 2023-24 with its change since 2020-21. For regions, scores are the middle state’s. <b>Read with care:</b> a larger share does not prove better services, and results take years to respond, so the two should not be read as cause and effect. NITI Aayog says its two editions are strictly not comparable, because the indicators were revised; comparing a state with the national change reduces that problem but does not remove it. Health spending was unusually high in 2021-22 because of Covid-19. Infrastructure here means roads and transport; energy is left out because much of it is electricity subsidy.</p></div>
+<div class="xj" id="xj_region" data-draw="x_j1"></div>
 <div class="xg" data-draw="x_cards"></div>
 <div class="sfm-two">
 <div class="sfm-fig"><h3>Figure 13. Ten largest spending areas, 2026-27 budget: <span data-draw="x_n1"></span></h3><div class="sfm-chart" data-draw="x_bar"></div><p class="src">% of the group’s combined net expenditure, so larger states count for more. “≥” means at least: some states’ published lists leave that area out, and the pale extension shows how much could be missing.</p></div>
@@ -592,6 +594,7 @@ text.spc{opacity:.5}tr.spr{opacity:.6}.spn{margin:0 0 18px;max-width:none}
 <div class="sfm-fig"><h3>Table 12. State by state: rank of each area, <span data-draw="x_n3"></span>, 2026-27 budget</h3><div class="sfm-scroll"><table><thead data-draw="p_mh"></thead><tbody data-draw="p_mat"></tbody></table></div><p class="src">1 is the largest area. Select a state for its full top 10. The last two columns compare actual spending in 2024-25 with 2021-22, in percentage points of net expenditure, for areas listed in both years. 2021-22 was still affected by Covid-19.</p></div>
 </div>
 <div data-lv="state">
+<div class="xj" id="xj_state" data-draw="x_j2"></div>
 <div class="sfm-two">
 <div class="sfm-fig"><h3>Figure 15. <span data-draw="p_name">—</span>: top 10 areas in the 2026-27 budget</h3><div class="sfm-chart" data-draw="p_bar"></div><p class="src">% of net expenditure, with the amount in ₹ crore. Arrows show the change in rank since 2021-22.</p></div>
 <div class="sfm-fig"><h3>Figure 16. How the ranking has changed</h3><div class="leg"><span><i style="background:#a5e65a"></i>Up two places or more</span><span><i style="background:#b57bff"></i>Down two places or more</span><span><i style="background:#5f7c8a"></i>Little change</span></div><div class="sfm-chart" data-draw="p_bump"></div><p class="src">1 is the largest area. A line stops where an area drops out of that year’s top 10, or where no figures are available.</p></div>
@@ -1119,12 +1122,16 @@ const dist=g=>{const a=agg('GC',Y);return agg(g,Y).map(q=>{const z=a.find(w=>w.c
 const ge=q=>(q.full?'':'≥')+f1(q.s);
 window.REG={agg,G,gshift,dist,ORD,view:()=>V};
 const show=()=>{document.querySelectorAll('#prio [data-lv]').forEach(e=>{const l=e.dataset.lv;e.hidden=l==='state'?V.lv!=='state':l==='group'?V.lv==='state':V.lv!=='all'})};
-const go=(lv,o={},top=1)=>{const f=V.lv==='state'?V.from:V.lv==='all'?null:V.g;V={...V,lv,...o};if(lv==='all')V.g='GC';if(lv==='state'){const s=o.s||dash.params().state;if(!o.keep)V.from=f&&G[f][1].includes(s)?f:Object.keys(G).find(k=>k!=='GC'&&G[k][1].includes(s));show();dash.setParams({state:s})}else{show();dash.setLink()}if(top)document.getElementById('prio').scrollIntoView({block:'start'})};
+const go=(lv,o={},top=1)=>{const f=V.lv==='state'?V.from:V.lv==='all'?null:V.g;V={...V,lv,...o};if(lv==='all')V.g='GC';if(lv==='state'){const s=o.s||dash.params().state;if(!o.keep)V.from=f&&G[f][1].includes(s)?f:Object.keys(G).find(k=>k!=='GC'&&G[k][1].includes(s));show();dash.setParams({state:s})}else{show();dash.setLink()}if(top)document.getElementById(lv==='state'?'xj_state':'xj_region').scrollIntoView({block:'start'})};
 window.PGO=go;show();
 document.querySelector('[data-tab=prio]').addEventListener('click',()=>go('all',{},0));
 document.querySelector('[data-draw=pick]').addEventListener('change',e=>{if(!document.getElementById('prio').hidden)go('state',{s:e.target.value},0)});
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 dash.draw('x_crumb',el=>{const L=[['All regions',V.lv==='all'?null:()=>go('all')]];if(V.lv==='region')L.push([G[V.g][0],null]);if(V.lv==='state')L.push([G[V.from][0],()=>go('region',{g:V.from})],[dash.params().state,null]);el.replaceChildren();L.forEach(([t,f],i)=>{if(i)el.append(mk('span','','›'));const b=mk(f?'button':'b','',t);if(f){b.type='button';b.addEventListener('click',f)}el.append(b)})});
+// title and back button right above the cards, where a click on a region or state lands
+const jump=(el,title,back,fn)=>{el.replaceChildren(mk('h3','',title));if(fn){const b=mk('button','','← '+back);b.type='button';b.addEventListener('click',fn);el.append(b)}};
+dash.draw('x_j1',el=>V.lv==='region'?jump(el,`${G[V.g][0]}: select a state`,'All regions',()=>go('all')):jump(el,'Select a region to see its states'));
+dash.draw('x_j2',el=>{if(V.lv==='state')jump(el,`${dash.params().state}: spending priorities`,G[V.from][0],()=>go('region',{g:V.from}))});
 dash.draw('x_title',el=>{el.textContent=V.lv==='all'?'Expenditure priorities by region':'Expenditure priorities: '+(V.lv==='region'?G[V.g][0].toLowerCase():dash.params().state)});
 dash.draw('x_lead',el=>{if(V.lv==='state'){const s=dash.params().state,t=X[s][Y],z=shift(s,'2021-22','2024-25'),u=z[0],l=z[z.length-1];el.textContent=`${s} plans to spend most on ${lc(t[0].c)} (${f1(t[0].s)}% of net expenditure), ${lc(t[1].c)} (${f1(t[1].s)}%) and ${lc(t[2].c)} (${f1(t[2].s)}%) in 2026-27. In actual spending between 2021-22 and 2024-25, ${lc(u.c)} gained most (${mn(fs(u.d))} percentage points) and ${lc(l.c)} ${l.d<0?'lost most':'gained least'} (${mn(fs(l.d))}).`;return}
  const a=agg(V.g,Y),z=gshift(V.g),u=z[0],l=z[z.length-1],base=`${lc(a[0].c)} (${f1(a[0].s)}%), ${lc(a[1].c)} (${f1(a[1].s)}%) and ${lc(a[2].c)} (${f1(a[2].s)}%)`;
