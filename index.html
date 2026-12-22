@@ -842,7 +842,7 @@ let shown = 'alerts';
 window.addEventListener('beforeprint', () => { pages.forEach(p => { if (!p.hidden) shown = p.id; p.hidden = false; }); });
 window.addEventListener('afterprint', () => open(shown));
 document.querySelectorAll('[data-ctl]').forEach(i => { i.value = P()[i.dataset.ctl]; i.addEventListener('change', () => dash.setParams({[i.dataset.ctl]: +i.value})); });
-dash.draw('pick', el => { const d = dash.data('panel'); el.replaceChildren(...[['General category states', true], ['Special category states', false]].map(([t, v]) => { const g = document.createElement('optgroup'); g.label = t; g.append(...(d.status === 'ok' ? d.data : []).filter(r => GC(r.state) === v).map(r => new Option(r.state))); return g; })); el.value = P().state; el.onchange = () => { dash.setParams({state: el.value}); if (['alerts', 'tax', 'quality', 'method'].includes([...pages].find(p => !p.hidden)?.id)) go('state'); }; });
+dash.draw('pick', el => { const d = dash.data('panel'); el.replaceChildren(...[['General category states', true], ['Special category states', false]].map(([t, v]) => { const g = document.createElement('optgroup'); g.label = t; g.append(...(d.status === 'ok' ? d.data : []).filter(r => GC(r.state) === v).map(r => new Option(r.state))); return g; })); el.value = P().state; el.onchange = () => { dash.setParams({state: el.value}); }; });
 dash.draw('g_txt', el => { el.textContent = f1(P().growth) + '%'; });
 dash.draw('s_txt', el => { const s = +P().shock; el.textContent = s ? minus(d3.format('+d')(s)) + ' bp' : 'none'; });
 
