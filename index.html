@@ -462,13 +462,12 @@ text.spc{opacity:.5}tr.spr{opacity:.6}.spn{margin:0 0 18px;max-width:none}
 .xj{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;scroll-margin-top:14px;margin-bottom:14px}.xj h3{margin:0;font-size:20px}.xj button{background:#1a2231;border:1px solid #33415a;color:var(--color-fg);border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}.xj button:hover{border-color:#6fe9ff}
 .eft td,.eft th{text-align:left!important;white-space:normal}.eft td:not(:first-child){font-variant-numeric:tabular-nums}[data-gv]{display:grid;gap:22px;min-width:0}[data-gv][hidden]{display:none}[data-gv]>*{min-width:0}
 .efg td{font-weight:700;border-top:1px solid #4a5f7d;color:#ffd08a}
+.about{border-top:1px solid #2a3447;margin-top:14px;padding-top:18px}.about h3{margin:0 0 6px;font-size:16px}.about p{max-width:95ch}.about .per{font-size:inherit}
 </style></head><body>
 <div class="sfm">
 <header style="display:flex;flex-direction:column;gap:10px">
 <h1 id="title">India State Fiscal Monitor Dashboard</h1>
 <p class="lead" id="headline" data-draw="headline"></p>
-<p class="src per" data-draw="period"></p>
-<p class="mut">Built on the Comptroller and Auditor General’s monthly accounts, RBI bond auctions and state budgets. Monthly accounts are unaudited and provisional. Data collected on <span data-draw="ddate"></span>. <span class="live" data-draw="live"></span></p>
 </header>
 <div class="tk"><div id="tick" data-draw="tick" aria-label="Stress scores by state"></div><button type="button" id="tpause" aria-label="Pause the state ticker">Pause</button></div>
 
@@ -498,7 +497,6 @@ text.spc{opacity:.5}tr.spr{opacity:.6}.spn{margin:0 0 18px;max-width:none}
 <label><span>Further RBI rate change: <b data-draw="s_txt">—</b></span><input type="range" data-ctl="shock" min="-150" max="200" step="25" aria-label="Further change in the repo rate, basis points"></label>
 </div>
 
-<p class="src spn">The analysis covers the <b>18 general category states</b>. The 10 special category states (north-eastern states, Himachal Pradesh and Uttarakhand) are shown in grey, for information only, and are not counted in totals or rankings.</p>
 <section class="sfm-page" id="alerts" role="tabpanel">
 <div class="rings" data-draw="h_rings"></div>
 <div class="hero"><div class="c1"><div class="card" id="insights"><div class="maphead"><h3>Quick insights: what is happening in state finances</h3><button class="cp" id="cpy" type="button">Copy these points</button></div>
@@ -738,6 +736,11 @@ text.spc{opacity:.5}tr.spr{opacity:.6}.spn{margin:0 0 18px;max-width:none}
 <details><summary>Definitions that matter</summary><ul><li>Debt for March 2026 adds the 2025-26 deficit to RBI’s March 2025 stock. It includes interest-free central capital loans, so it can sit above the ratio a state reports.</li><li>GSDP for 2026-27 is the 2025-26 revised estimate raised by the slider rate, not each state’s own forecast, so states can be compared fairly.</li><li>CAG full-year figures for 2025-26 are provisional and can differ from revised budget estimates.</li><li>Off-budget borrowing and power company losses are not covered; no comparable monthly source exists.</li></ul></details>
 <details><summary>Sources</summary><ul><li><a href="https://cag.gov.in/en/state-accounts-report" target="_blank" rel="noopener">CAG, Monthly Key Indicators by state</a></li><li><a href="https://prsindia.org/budgets/states" target="_blank" rel="noopener">PRS Legislative Research, state budget analyses 2026-27</a></li><li><a href="https://retailbonds.in/sdl-auctions" target="_blank" rel="noopener">RetailBonds.in, state bond auction results compiled from RBI press releases</a></li><li><a href="https://www.bharatdatakijai.com/posts/state-debt/" target="_blank" rel="noopener">RBI Handbook of Statistics on Indian States, debt series as cleaned by bharatdatakijai</a></li><li><a href="https://niti.gov.in/sites/default/files/2026-03/Fiscal-Health-Index-2026.pdf" target="_blank" rel="noopener">NITI Aayog, Fiscal Health Index 2026</a></li><li><a href="https://prsindia.org/policy/report-summaries/report-of-the-16th-finance-commission-for-2026-31" target="_blank" rel="noopener">16th Finance Commission report, PRS summary</a></li></ul></details>
 </section>
+<footer class="about"><h3>About the data</h3>
+<p class="mut">The analysis covers the <b>18 general category states</b>. The 10 special category states (north-eastern states, Himachal Pradesh and Uttarakhand) are shown in grey, for information only, and are not counted in totals or rankings. <span data-draw="unrated"></span></p>
+<p class="src per" data-draw="period"></p>
+<p class="mut">Built on the Comptroller and Auditor General’s monthly accounts, RBI bond auctions and state budgets. Monthly accounts are unaudited and provisional. Data collected on <span data-draw="ddate"></span>. <span class="live" data-draw="live"></span></p>
+</footer>
 </div>
 
 ~LT~script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js">~LT~/script>
@@ -1019,9 +1022,10 @@ dash.draw('h_ring',el=>{const D=S().filter(s=>GC(s.state)),q=[['High','var(--col
  v.append('g').attr('transform','translate(58,59)').selectAll('path').data(d3.pie().sort(null).value(d=>d.v)(q)).join('path').attr('d',a).style('fill',d=>d.data.c);
  v.append('text').attr('x',58).attr('y',62).attr('text-anchor','middle').style('font-size','24px').style('font-weight',700).style('fill','#fff').text(q[0].v);v.append('text').attr('x',58).attr('y',77).attr('text-anchor','middle').style('font-size','11px').style('fill','#93adb9').text('high');
  q.forEach((d,i)=>{v.append('rect').attr('x',128).attr('y',18+i*24).attr('width',10).attr('height',10).attr('rx',2).style('fill',d.c);v.append('text').attr('x',144).attr('y',27+i*24).style('font-size','12.5px').style('fill','#cfe3ea').text(d.n+'  '+d.v)})});
+dash.draw('unrated',el=>{const L=S().filter(s=>GC(s.state)&&s.score===null).map(s=>s.state);el.textContent=L.length?`${L.join(' and ')} cannot be rated because data are missing.`:''});
 dash.draw('period',el=>{const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],F=['January','February','March','April','May','June','July','August','September','October','November','December'],v=S().filter(s=>GC(s.state)&&s.score!==null&&s.month).map(s=>{const[m,y]=s.month.split(' ');return{k:+y*12+M.indexOf(m),m:M.indexOf(m),y}}).filter(q=>q.m>=0&&+q.y).sort((a,b)=>a.k-b.k);if(!v.length){el.textContent='';return}const a=v[0],z=v[v.length-1],r=a.k===z.k?`${F[z.m]} ${z.y}`:`${F[a.m]}${a.y===z.y?'':' '+a.y} to ${F[z.m]} ${z.y}, depending on the state`;el.textContent=`Period: full-year accounts for 2025-26, and 2026-27 accounts from April to the latest month available (${r}).`});
-dash.draw('headline',el=>{const G=S().filter(s=>s.group==='Major'),R=G.filter(s=>s.score!==null),H=R.filter(s=>s.status==='High').sort((a,b)=>b.score-a.score||b.fd_now-a.fd_now).map(s=>s.state),L=G.filter(s=>s.score===null).map(s=>s.state),j=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],B=x=>{const b=document.createElement('b');b.textContent=x;return b};
- el.replaceChildren(B(H.length),' of ',B(R.length),' general category states show high fiscal stress',...(H.length?[': ',B(j(H))]:[]),'. On current trends ',B(R.filter(s=>s.fd_now!==null&&s.fd_now>3).length),' of them are heading for a 2026-27 deficit above 3% of GSDP.'+(L.length?` ${j(L)} cannot be rated because data are missing.`:''))});
+dash.draw('headline',el=>{const G=S().filter(s=>s.group==='Major'),R=G.filter(s=>s.score!==null),H=R.filter(s=>s.status==='High').sort((a,b)=>b.score-a.score||b.fd_now-a.fd_now).map(s=>s.state),j=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],B=x=>{const b=document.createElement('b');b.textContent=x;return b};
+ el.replaceChildren(B(H.length),' of ',B(R.length),' general category states show high fiscal stress',...(H.length?[': ',B(j(H))]:[]),'. On current trends ',B(R.filter(s=>s.fd_now!==null&&s.fd_now>3).length),' of them are heading for a 2026-27 deficit above 3% of GSDP.')});
 dash.draw('h_top',el=>{el.replaceChildren(...S().filter(s=>s.score!==null&&GC(s.state)).sort((a,b)=>b.score-a.score).slice(0,8).map(s=>{const b=document.createElement('button');b.className='risk';const x=document.createElement('span'),y=document.createElement('span'),i=document.createElement('i'),f=document.createElement('b');x.textContent=s.state;y.textContent=s.score;f.style.width=s.score+'%';f.style.background=C[SC[s.status]];i.append(f);b.append(x,y,i);b.addEventListener('click',()=>pick(s.state));return b}))});
 dash.draw('h_state',el=>{const s=S().find(q=>q.state===dash.params().state);el.replaceChildren();const add=(t,x,c)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;el.append(e);return e};
  add('h2',s.state);add('p',s.month?'Accounts to '+s.month:'No usable monthly file','mut');
