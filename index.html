@@ -1914,25 +1914,27 @@ Object.keys(P).forEach(k=>{if(k==='h_asof'||/^per_/.test(k)){dash.draw(k,el=>{el
 document.getElementById('metric').addEventListener('change',()=>dash.draw('h_asof'));
 [['mc_seg',['mc_all']],['en_seg',['en_line','en_bar','en_tb']],['gi_seg',['gi_line','gi_bar','gi_tb']],['e_seg',['e_quad','e_res','e_trend']]].forEach(([s,L])=>document.querySelector(`[data-draw=${s}]`)?.addEventListener('click',()=>setTimeout(()=>L.forEach(k=>dash.draw('per-'+k)))));window.PER=P}
 ~LT~/script>
-~LT~script type="text/x-app">// Overview circles: turn once and stop at their real % (when seen, when Overview is opened, when clicked)
+~LT~script type="text/x-app">// when is a figure really in view?
+window.INVIEW=(boxes,play)=>{const on=new Set(),io=new IntersectionObserver(E=>E.forEach(e=>{const h=e.intersectionRect.height,H=e.boundingClientRect.height;if(!H||h<2){on.delete(e.target);return}if(!on.has(e.target)&&h>=Math.min(H*.65,innerHeight*.5)){on.add(e.target);play(e.target)}}),{threshold:Array.from({length:41},(_,i)=>i/40)});boxes.forEach(b=>io.observe(b));return on};
+// Overview circles: turn once and stop at their real % (when seen, when Overview is opened, when clicked)
 {const slow=matchMedia('(prefers-reduced-motion:reduce)').matches,arc=d3.arc().innerRadius(29).outerRadius(37).cornerRadius(4),run=new WeakMap(),
 one=(d,wait=0)=>{const f=d.querySelector('.rv'),t=d.querySelector('svg text');if(!f)return;const p=+f.dataset.p,end=Math.round(p*100)+'%',id={};run.set(d,id);const put=u=>{const k=1-(1-u)**3,a=2*Math.PI*k;f.setAttribute('d',arc({startAngle:a-2*Math.PI,endAngle:a-2*Math.PI+2*Math.PI*p*k}));t.textContent=u<1?Math.round(p*100*k)+'%':end};put(0);let t0=null;
  const go=n=>{if(run.get(d)!==id)return;t0??=n+wait;const u=Math.min(1,Math.max(0,(n-t0)/1800));put(u);if(u<1)requestAnimationFrame(go)};requestAnimationFrame(go);setTimeout(()=>{if(run.get(d)===id){put(1);run.delete(d)}},wait+2600)},
 box=()=>document.querySelector('[data-draw=h_rings]'),all=()=>[...box().querySelectorAll('.ring')].forEach((d,i)=>one(d,i*150));
 box().addEventListener('click',e=>{const d=e.target.closest('.ring');if(d)one(d)});
-if(!slow){let seen=false;new IntersectionObserver(E=>{const now=E[E.length-1].isIntersecting;if(now&&!seen)all();seen=now},{threshold:.4}).observe(box())}}
+if(!slow){let seen=false,at=performance.now();window.SPINAGAIN=t=>{if(seen&&t-at>5000){at=t;all()}};new IntersectionObserver(E=>{const now=E[E.length-1].isIntersecting;if(now&&!seen){at=performance.now();all()}seen=now},{threshold:.4}).observe(box())}}
 // Speedometer needles: swing from zero and stop at the real value (when seen, on scrolling back, on a new state, when clicked)
 {const slow=matchMedia('(prefers-reduced-motion:reduce)').matches,run=new WeakMap(),back=u=>{const c=1.4,k=u-1;return 1+(c+1)*k*k*k+c*k*k},
 swing=(n,wait=0)=>{const T=n.dataset.t??=n.getAttribute('transform'),end=+T.match(/-?[\d.]+/)[0],id={};run.set(n,id);const put=u=>n.setAttribute('transform',u<1?`rotate(${Math.max(-90,Math.min(92,-90+(end+90)*back(u)))})`:T);put(0);let t0=null;
- const go=t=>{if(run.get(n)!==id)return;t0??=t+wait;const u=Math.min(1,Math.max(0,(t-t0)/1700));put(u);if(u<1)requestAnimationFrame(go)};requestAnimationFrame(go);setTimeout(()=>{if(run.get(n)===id){put(1);run.delete(n)}},wait+2500)},
-all=b=>b.querySelectorAll('.needle').forEach((n,i)=>swing(n,i*180));
-const boxes=['bo_g','bt_g','h_state'].map(k=>document.querySelector(`[data-draw=${k}]`)).filter(Boolean),seen=new Set();
+ const go=t=>{if(run.get(n)!==id)return;t0??=t+wait;const u=Math.min(1,Math.max(0,(t-t0)/2100));put(u);if(u<1)requestAnimationFrame(go)};requestAnimationFrame(go);setTimeout(()=>{if(run.get(n)===id){put(1);run.delete(n)}},wait+3000)},
+T0=performance.now(),when=new Map(),all=b=>{const w=performance.now()-T0<2500&&b.dataset.draw==='bo_g'?1700:0;when.set(b,performance.now()+w);b.querySelectorAll('.needle').forEach((n,i)=>swing(n,w+i*180))};
+const boxes=['bo_g','bt_g','h_state'].map(k=>document.querySelector(`[data-draw=${k}]`)).filter(Boolean);
 boxes.forEach(b=>b.addEventListener('click',e=>{const s=e.target.closest('svg'),n=s&&s.querySelector('.needle');if(n)swing(n)}));
-if(!slow){const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){if(!seen.has(e.target)){seen.add(e.target);all(e.target)}}else seen.delete(e.target)}),{threshold:.25});boxes.forEach(b=>io.observe(b));
+if(!slow){const seen=INVIEW(boxes,all);addEventListener('scroll',()=>{const t=performance.now();boxes.forEach(b=>{if(seen.has(b)&&t-(when.get(b)||0)>5000)all(b)});window.SPINAGAIN?.(t)},{passive:true});
  let last=dash.params().state;const sp=dash.setParams;dash.setParams=p=>{sp(p);const s=dash.params().state;if(s!==last){last=s;boxes.forEach(b=>{if(seen.has(b))all(b)})}}}}
 ~LT~/script>
 ~LT~script type="text/x-app">// Every graph moves once when it comes into view, then stays still. The real figures are never changed: only a short animation is played over them.
-{const slow=matchMedia('(prefers-reduced-motion:reduce)').matches,SKIP=new Set(['h_rings','bo_g','bt_g','h_state','tick','count']),on=new Set(),last=new WeakMap(),EA='cubic-bezier(.2,.75,.25,1)';
+{const slow=matchMedia('(prefers-reduced-motion:reduce)').matches,SKIP=new Set(['h_rings','bo_g','bt_g','h_state','tick','count']),last=new WeakMap(),EA='cubic-bezier(.2,.75,.25,1)';
 const mode=a=>{const m=new Map();a.forEach(v=>{const k=Math.round(v);m.set(k,(m.get(k)||0)+1)});let b=null,n=0;m.forEach((c,k)=>{if(c>n){n=c;b=k}});return[b,n]};
 const A=(e,k,d,w)=>{try{e.animate(k,{duration:d,delay:w,easing:EA,fill:'backwards'})}catch(x){}};
 const play=box=>{const t=performance.now();if(t-(last.get(box)||0)<400)return;last.set(box,t);
@@ -1948,8 +1950,7 @@ const play=box=>{const t=performance.now();if(t-(last.get(box)||0)<400)return;la
    if(T==='text'){A(e,[{opacity:0},{opacity:cs.opacity}],500,150+w*.6);return}
    if(T==='line')return;A(e,[{opacity:0},{opacity:cs.opacity}],700,w)})});
  box.querySelectorAll('.bb i').forEach((e,i)=>{e.style.transformOrigin='0 50%';A(e,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],850,Math.min(700,i*35))})};
-if(!slow){const io=new IntersectionObserver(Q=>Q.forEach(q=>{if(q.isIntersecting){if(!on.has(q.target)){on.add(q.target);play(q.target)}}else on.delete(q.target)}),{threshold:[0,.15],rootMargin:'-6% 0px -6% 0px'});
- const B=[...document.querySelectorAll('.sfm-page [data-draw]')].filter(b=>!SKIP.has(b.dataset.draw)&&!b.parentElement.closest('[data-draw]'));B.forEach(b=>io.observe(b));
+if(!slow){const B=[...document.querySelectorAll('.sfm-page [data-draw]')].filter(b=>!SKIP.has(b.dataset.draw)&&!b.parentElement.closest('[data-draw]'));const on=INVIEW(B,play);
  const again=n=>requestAnimationFrame(()=>B.forEach(b=>{if(on.has(b)&&(!n||b.dataset.draw===n))play(b)}));
  let st=dash.params().state;const sp=dash.setParams;dash.setParams=p=>{sp(p);const s=dash.params().state;if(s!==st){st=s;again()}};
  const dr=dash.draw;dash.draw=(n,f)=>{dr(n,f);if(!f)again(n)}}
