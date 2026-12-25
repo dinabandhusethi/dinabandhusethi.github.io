@@ -3,7 +3,7 @@
 <head>
 <script>
 // If the browser is showing a saved old copy, load the newest one (once)
-const PAGE_VERSION="1798202721";
+const PAGE_VERSION="1798202926";
 (async()=>{try{if(!/^http/.test(location.protocol))return;const r=await fetch(location.pathname,{cache:'no-store',headers:{Range:'bytes=0-3000'}}),m=(await r.text()).match(/PAGE_VERSION="(\d+)"/),u=new URL(location.href);if(m&&+m[1]>+PAGE_VERSION&&u.searchParams.get('v')!==m[1]){u.searchParams.set('v',m[1]);location.replace(u.href)}}catch(e){}})();
 </script>
 
@@ -1524,9 +1524,8 @@ const r1=v=>v===null?null:+v.toFixed(1);
 // fiscal and revenue deficit, % of GSDP: two full years, then this year's projection
 // share of the fiscal deficit that pays for the revenue deficit, %; 0 = revenue surplus, 100 = all of it, -1 = no borrowing
 const sh=(r,f)=>r===null||f===null?null:f<=0?-1:Math.max(0,Math.min(100,r/f*100));
-const shLine=d=>{const a=d.s25,b=d.s26,p=v=>v===0?'none':v===100?'all':(v<1?'less than 1':v>99?'over 99':Math.round(v))+'%',N=d.state;if(b===null)return a===null||a<0?'':`In 2024-25, ${p(a)} of ${N}’s borrowing went to running costs. The 2025-26 accounts are not complete.`;
- if(b<0)return`In 2025-26, ${N} did not need to borrow.`;const t=b===0?`In 2025-26, none of ${N}’s borrowing went to running costs, because it had a revenue surplus`:b===100?`In 2025-26, all of ${N}’s borrowing went to running costs`:`In 2025-26, about ${p(b)} of ${N}’s borrowing went to running costs`;
- if(a===null||a<0)return t+'.';const same=a===b||a>0&&a<100&&b>0&&b<100&&Math.round(a)===Math.round(b);return t+(same?', the same as a year earlier.':`, ${b>a?'up':'down'} from ${p(a)} a year earlier.`)};
+const shLine=d=>{const [y,v]=d.s26!==null?['2025-26',d.s26]:['2024-25',d.s25];if(v===null)return'';if(v<0)return y+': no borrowing needed';const k=Math.round(v);
+ return y+' borrowing: '+(k<=0?'all for assets and loans':k>=100?'all for running costs':`${k}% for running costs, ${100-k}% for assets and loans`)};
 const DEF=()=>{const sc=S();return dash.data('panel').data.map(p=>{const g=k=>n(p[k]),s=sc.find(q=>q.state===p.state)||{},q=(a,b)=>a===null||!b?null:a/b*100,rv=y=>p.state==='Nagaland'||g('re_f'+y)===null||g('rr_f'+y)===null?null:g('re_f'+y)-g('rr_f'+y);return{state:p.state,f25:r1(q(g('fd_f25'),g('gsdp25'))),f26:r1(q(g('fd_f26'),g('gsdp26'))),f27:n(s.fd_now),r25:r1(q(rv('25'),g('gsdp25'))),r26:r1(q(rv('26'),g('gsdp26'))),s25:sh(rv('25'),g('fd_f25')),s26:sh(rv('26'),g('fd_f26')),target:n(s.target),debt:n(s.debt)}})};
 window.DEBT={DEF,shLine};
 dash.draw('dd_lead',el=>{const o=dash.data('outlook').data.find(q=>q.state===me()),d=DEF().find(q=>q.state===me());let t=o?`${me()}’s debt is ${f1(o.d26)}% of GSDP`:`${me()}`;if(d.f27!==null)t+=`, and its deficit is heading for ${mn(f1(d.f27))}% in 2026-27 (limit: 3%).`;else t+='; no deficit forecast is possible because monthly accounts are missing.';if(o)t+=` On current policy, debt moves to about ${f1(o.d31)}% by March 2031; the chance that it rises is about ${o.prob}%.`;el.textContent=t});
