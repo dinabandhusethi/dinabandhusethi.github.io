@@ -3,7 +3,7 @@
 <head>
 <script>
 // If the browser is showing a saved old copy, load the newest one (once)
-const PAGE_VERSION="1798195197";
+const PAGE_VERSION="1798195686";
 (async()=>{try{if(!/^http/.test(location.protocol))return;const r=await fetch(location.pathname,{cache:'no-store',headers:{Range:'bytes=0-3000'}}),m=(await r.text()).match(/PAGE_VERSION="(\d+)"/),u=new URL(location.href);if(m&&+m[1]>+PAGE_VERSION&&u.searchParams.get('v')!==m[1]){u.searchParams.set('v',m[1]);location.replace(u.href)}}catch(e){}})();
 </script>
 
@@ -388,6 +388,13 @@ body{background:radial-gradient(900px 500px at 55% 0,#0d3444 0,transparent 70%),
 .h1b h4{margin:10px 0 6px;font-size:14.5px;color:#fff}.h1r{display:grid;grid-template-columns:56px 1fr 62px;gap:2px 10px;align-items:center;margin:0 0 8px;font-size:13px;color:#a9bdcb}.h1r b{color:#fff;text-align:right;white-space:nowrap}.h1r .c{grid-column:2/4;font-size:12.5px}
 .bb em.m{background:#ffb443;box-shadow:0 0 0 1.5px #0d1826}.leg i.tk3{width:3px;height:14px;border-radius:0;background:#ffb443}.hxk i.w,.hxk i.m2{width:3px;height:13px;border-radius:0;background:#fff}.hxk i.m2{background:#ffb443;margin-left:14px}
 .h1t .bh td{font-weight:700;color:#6fe9ff;text-align:left}.h1t .l0 td{font-weight:700;color:#fff}.h1t .l1 td:first-child{padding-left:20px}.h1t .l2 td:first-child{padding-left:36px;color:#a9bdcb}.hx .hxg{margin:10px 0}
+
+.eye{position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1}
+.hx.wide{left:0;right:0;margin:0 auto;width:min(1160px,calc(100vw - 28px));padding-bottom:10px}
+.hx.wide .hxs{position:absolute;top:14px;right:104px;width:min(480px,48%);margin:0;z-index:3}.hx.wide .hxh{padding-bottom:10px}
+.hx.wide .h1x{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;margin-top:4px}.hx.wide .hxk{margin:0 0 4px}
+.hx.wide .h1w{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px}.hx.wide .h1b h4{margin:4px 0 6px}.hx.wide .h1r{margin-bottom:6px}
+.hx.wide .h1f{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.hx.wide .h1f .hxg{margin:4px 0}.hx.wide .h1f .src{flex:1 1 260px}
 
 /* control-room theme */
 body{background:linear-gradient(#0c273422 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,#0c273422 1px,transparent 1px) 0 0/36px 36px,radial-gradient(1000px 520px at 60% -5%,#0f4357 0,transparent 70%),radial-gradient(700px 500px at 100% 60%,#24164a66 0,transparent 70%),#050d14}
@@ -1807,8 +1814,8 @@ dash.draw('h1_tb',el=>{const y=Y[2],og=s=>dash.data('score').data.find(q=>q.stat
  el.replaceChildren(h,...ST().map(s=>{const r=mk('tr');r.append(mk('td','',s));GC5.forEach(k=>{const g=gr(s,y,k);r.append(mk('td',g===null||k==='te'?'LN':g<0?'L2':k!=='ce'&&g<og(s)?'L1':'L0',sg(g)))});PC4.forEach(k=>{const l=L(s,y,k),t=pt(s,y,k);r.append(mk('td',t==='Surplus'?'L0':l===null?'LN':LC[l],t.replace('%','')+(get(s,y,k)?.x?' †':'')))});if(s===me())r.classList.add('on');r.style.cursor='pointer';r.addEventListener('click',()=>dash.setParams({state:s}));return r}))});
 // the small version for the history window: only what the three speedometers show
 const mini=(el,show)=>{const s=me(),go=mk('div','hxg'),b=(t,f)=>{const q=mk('button','',t);q.type='button';q.addEventListener('click',f);go.append(q)};
- if(has(s)){el.append(mk('p','hxk',`${s}: April to September of the last 3 years, % of full-year budget`));[['rr','Revenue received'],['te','Expenditure done'],['fd','Fiscal deficit used up']].forEach(([k,t])=>el.append(trio(s,k,t)));const l=mk('p','hxk h1k');l.append(mk('i','w'),'Half of the budget',mk('i','m2'),'Median state (general category)');el.append(l);const c=[gap(s),care(s)].filter(Boolean).join(' ');if(c)el.append(mk('p','src',c));b('Full H1 analysis',()=>{document.querySelector('.hxh button').click();document.querySelector('[data-tab=budget]').click();setTimeout(()=>document.getElementById('h1full').scrollIntoView({behavior:'smooth',block:'start'}),250)})}else el.append(mk('p','hxn',none()));
- [['revg','Revenue: past years'],['te','Expenditure: past years'],['fd','Deficit: past years']].forEach(([k,t])=>b(t,()=>show(k)));el.append(go,mk('p','src','In brackets: growth over the same six months of the year before. Colours follow the speedometers. Source: CAG, Monthly Key Indicators, September of each year.'))};
+ if(has(s)){const hd=mk('div','h1x'),w3=mk('div','h1w');hd.append(mk('p','hxk',`${s}: April to September of the last 3 years, % of full-year budget`));el.append(hd,w3);[['rr','Revenue received'],['te','Expenditure done'],['fd','Fiscal deficit used up']].forEach(([k,t])=>w3.append(trio(s,k,t)));const l=mk('p','hxk h1k');l.append(mk('i','w'),'Half of the budget',mk('i','m2'),'Median state (general category)');hd.append(l);const c=[gap(s),care(s)].filter(Boolean).join(' ');if(c)el.append(mk('p','src',c));b('Full H1 analysis',()=>{document.querySelector('.hxh button').click();document.querySelector('[data-tab=budget]').click();setTimeout(()=>document.getElementById('h1full').scrollIntoView({behavior:'smooth',block:'start'}),250)})}else el.append(mk('p','hxn',none()));
+ [['revg','Revenue: past years'],['te','Expenditure: past years'],['fd','Deficit: past years']].forEach(([k,t])=>b(t,()=>show(k)));const ft=mk('div','h1f');ft.append(go,mk('p','src','In brackets: growth over the same six months of the year before. Source: CAG, Monthly Key Indicators, September of each year.'));el.append(ft)};
 window.H1={Y,all,has,mini,get,val,gr,pct}}
 ~LT~/script>
 ~LT~script type="text/x-app">// one source line in the note of every figure and table
@@ -1899,6 +1906,8 @@ const MAIN=['h1','score','debt','fd','rd','ip','ce','ownb','ownt','gstb','sgstp'
 // tests of the heat map and other names -> measure; a text means: no history held
 const HK={fd_now:'fd',rev_def:'rd',debt:'debt',ip_rr:'ip',ce_g:'ceg',own_b:'ownb',gst_b:'gstb',commit:'commit',spr:'spr',d_debt:'ddebt',own_g:'owng',gst_g:'sgstg',cm:'commit',ip:'ip',fd:'fd',rd:'rd',rv_b:'revg'};
 const none=t=>'!'+t,CL={slip:'fd',weak_n:'owng',refi:'eff',cred:'owng',optim:'grn',guar:'debt'},ik=i=>HK[i.k]||`~${CL[i.k]}|${i.name}`,SCO='score';
+// H1 opens wide and stays inside the part of the page that can be seen (the page sits in a frame that can be taller than the screen)
+let seen=null,moved=false;const wide=()=>{const w=cur==='h1'&&innerWidth>=900;if(box.classList.contains('wide')!==w){box.classList.toggle('wide',w);moved=false;unput()}fit()},unput=()=>['left','top','right','bottom','width','maxHeight'].forEach(k=>box.style[k]=''),fit=()=>{if(moved||!box.classList.contains('wide'))return;const t=seen?seen.top:0,b=seen?seen.bottom:innerHeight;if(b-t<200)return;box.style.bottom=Math.max(10,innerHeight-b+10)+'px';box.style.maxHeight=b-t-20+'px'};
 const near=(root,e,ok)=>{const X=[...root.querySelectorAll('text')].map(t=>{const m=ok(t.textContent.trim());if(!m)return null;const b=t.getBoundingClientRect();return{m,d:Math.abs(b.top+b.height/2-e.clientY)}}).filter(Boolean).sort((a,b)=>a.d-b.d)[0];return X&&X.d<24?X.m:null};
 const isS=t=>{t=t.replace(/ [*†]$/,'');return ST.includes(t)?t:null},lead=t=>ST.find(s=>t===s||t.startsWith(s+':')||t.startsWith(s+','))||null;
 const stateOf=(t,root,e)=>{for(let x=t;x&&x!==root;x=x.parentNode){if(x.dataset?.key&&isS(x.dataset.key))return x.dataset.key;const c=[...(x.children||[])],L=[x.getAttribute?.('aria-label'),c.find(q=>q.tagName==='title')?.textContent,x.tagName==='TR'?x.cells[0].textContent:null,...(/^(BUTTON|g)$/.test(x.tagName)?c.filter(q=>/^(b|span|text)$/i.test(q.tagName)).map(q=>q.textContent):[])];for(const q of L){const s=q&&(isS(q.trim())||lead(q.trim()));if(s)return s}}return t.closest('svg')&&e.clientY!==undefined?near(root,e,isS):null};
@@ -1927,8 +1936,9 @@ const ROWS=new Set(['h_cmp','h_state','flags','c_tax','count','k_fd','k_ce','k_o
 // the panel
 const box=mk('aside','hx');box.setAttribute('role','dialog');box.setAttribute('aria-label','History');box.hidden=true;const top=mk('div','hxh'),sel=mk('select'),ss=mk('select'),x=mk('button','','Close'),body=mk('div','hxb');sel.setAttribute('aria-label','Measure');ss.setAttribute('aria-label','State');x.type='button';body.dataset.draw='hx';const ttl=mk('h3','','History');top.append(ttl,x);const pick=mk('div','hxs');pick.append(ss,sel);box.append(top,pick,body);document.body.append(box);
 ST.forEach(s=>ss.append(new Option(s,s)));let cur='score',from=null,near0=null;Object.keys(RG).forEach(s=>ss.append(new Option(s,s)));
+{const e=mk('i','eye');document.body.append(e);new IntersectionObserver(E=>{const r=E[E.length-1].intersectionRect;if(r.height>0){seen={top:r.top,bottom:r.bottom};fit()}},{threshold:Array.from({length:51},(_,i)=>i/50)}).observe(e)}
 const vals=(m,s)=>{const P=m.p();return P.map(p=>({p,v:m.g(s,p),z:m.nomed?null:(A=>A.length>=6?d3.median(A):null)(ST.filter(GC).map(q=>m.g(q,p)).filter(v=>v!==null))}))};
-dash.draw('hx',el=>{el.replaceChildren();if(box.hidden)return;if(rg&&!cur.startsWith('dept:'))rg=null;const s=rg||me();[...ss.options].forEach(o=>{if(RG[o.value])o.hidden=o.disabled=!cur.startsWith('dept:')});ss.value=s;const no=cur[0]==='!',m=M[cur];ttl.textContent=no?cur.slice(1):m.n;sel.replaceChildren(...(no?[new Option(cur.slice(1),cur)]:MAIN.includes(cur)?[]:[new Option(m.n,cur)]),...MAIN.map(k=>new Option(M[k].n,k)));sel.value=cur;if(cur==='h1'){H1.mini(el,k=>show(k));return}
+dash.draw('hx',el=>{el.replaceChildren();if(box.hidden)return;if(rg&&!cur.startsWith('dept:'))rg=null;const s=rg||me();[...ss.options].forEach(o=>{if(RG[o.value])o.hidden=o.disabled=!cur.startsWith('dept:')});ss.value=s;const no=cur[0]==='!',m=M[cur];ttl.textContent=no?cur.slice(1):m.n;sel.replaceChildren(...(no?[new Option(cur.slice(1),cur)]:MAIN.includes(cur)?[]:[new Option(m.n,cur)]),...MAIN.map(k=>new Option(M[k].n,k)));sel.value=cur;wide();if(cur==='h1'){H1.mini(el,k=>show(k));return}
  if(no){el.append(mk('p','hxn',`Past figures for “${cur.slice(1)}” are not held yet. Related history:`));const g=mk('div','hxg');(/GST|taxpayer|goods|settled/i.test(cur)?['gstb','sgstp','sgstg']:/school|post|hospital|bed|life|doctor|spending per person|credit, % of GSDP|GSDP$/i.test(cur)?['gr','s_soc','ce']:/tax|excise|stamp|revenue|union/i.test(cur)?['ownt','ownb','revg']:['fd','debt','ip']).forEach(k=>{const b=mk('button','',M[k].n);b.type='button';b.addEventListener('click',()=>show(k));g.append(b)});el.append(g);return}
  if(near0)el.append(mk('p','hxn',`“${near0}” has no past figures yet. This is the closest measure that has:`));const L=m.lab||(p=>p),D=vals(m,s),R=D.filter(q=>q.v!==null);let P=D;if(R.length){const a=D.findIndex(q=>q.v!==null||q.z!==null),b=D.findLastIndex(q=>q.v!==null||q.z!==null);P=D.slice(a,b+1)}
  if(R.length<2){el.append(mk('p','hxn',R.length?`Only one figure is held for ${s}: ${m.f(R[0].v)} (${L(R[0].p)}).`:`No figures are held for ${s} on this measure.`));if(!P.some(q=>q.z!==null)||P.length<2){el.append(mk('p','src','Source: '+m.src));return}}
@@ -1945,9 +1955,9 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;c
 Object.keys(MAP).forEach(k=>document.querySelectorAll(`[data-draw="${k}"]`).forEach(e=>(e.closest('.sfm-kpi')||e).classList.add('hxc')));
 // drag the panel by its title bar; double-click puts it back
 {let d=null;const put=(l,t)=>{l=Math.max(120-box.offsetWidth,Math.min(innerWidth-120,l));t=Math.max(0,Math.min(innerHeight-56,t));Object.assign(box.style,{left:l+'px',top:t+'px',right:'auto',bottom:'auto'})};top.title='Drag to move';
-top.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;const b=box.getBoundingClientRect();d={x:e.clientX-b.left,y:e.clientY-b.top};box.style.width=b.width+'px';try{top.setPointerCapture(e.pointerId)}catch{}top.classList.add('on');e.preventDefault()});
+top.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;const b=box.getBoundingClientRect();d={x:e.clientX-b.left,y:e.clientY-b.top};box.style.width=b.width+'px';moved=true;try{top.setPointerCapture(e.pointerId)}catch{}top.classList.add('on');e.preventDefault()});
 top.addEventListener('pointermove',e=>{if(d)put(e.clientX-d.x,e.clientY-d.y)});['pointerup','pointercancel'].forEach(n=>top.addEventListener(n,()=>{d=null;top.classList.remove('on')}));
-const back=()=>['left','top','right','bottom','width'].forEach(k=>box.style[k]='');top.addEventListener('dblclick',back);let iw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==iw){iw=innerWidth;back()}else if(box.style.top)put(parseFloat(box.style.left),parseFloat(box.style.top))})}
+const back=()=>{unput();moved=false;fit()};top.addEventListener('dblclick',back);let iw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==iw){iw=innerWidth;back();if(!box.hidden)wide()}else if(box.style.top)put(parseFloat(box.style.left),parseFloat(box.style.top))})}
 const hb=mk('button','hxo','See history');hb.type='button';hb.addEventListener('click',()=>{from=hb;show(cur[0]==='!'?'debt':cur);x.focus()});const hint=mk('p','hxt');hint.append('Click any figure to see its history. ',hb);document.querySelector('.tk')?.after(hint);
 window.HX={M,MAP,show,vals,ST,cur:()=>cur}}
 ~LT~/script>
