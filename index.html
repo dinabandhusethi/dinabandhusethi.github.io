@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-IN">
 <head>
+<script>
+// If the browser is showing a saved old copy, load the newest one (once)
+const PAGE_VERSION="1798195197";
+(async()=>{try{if(!/^http/.test(location.protocol))return;const r=await fetch(location.pathname,{cache:'no-store',headers:{Range:'bytes=0-3000'}}),m=(await r.text()).match(/PAGE_VERSION="(\d+)"/),u=new URL(location.href);if(m&&+m[1]>+PAGE_VERSION&&u.searchParams.get('v')!==m[1]){u.searchParams.set('v',m[1]);location.replace(u.href)}}catch(e){}})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dr. Dinabandhu Sethi, IIT Hyderabad</title>
