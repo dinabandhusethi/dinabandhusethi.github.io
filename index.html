@@ -3,7 +3,7 @@
 <head>
 <script>
 // If the browser is showing a saved old copy, load the newest one (once)
-const PAGE_VERSION="1798294497";
+const PAGE_VERSION="1798294547";
 (async()=>{try{if(!/^http/.test(location.protocol))return;const r=await fetch(location.pathname,{cache:'no-store',headers:{Range:'bytes=0-3000'}}),m=(await r.text()).match(/PAGE_VERSION="(\d+)"/),u=new URL(location.href);if(m&&+m[1]>+PAGE_VERSION&&u.searchParams.get('v')!==m[1]){u.searchParams.set('v',m[1]);location.replace(u.href)}}catch(e){}})();
 </script>
 
@@ -547,6 +547,8 @@ table.bt{width:100%}.bt td,.bt th{text-align:right;padding:7px 8px}.bt td:first-
 .bgi em.pw{display:block;font-style:normal;font-weight:600;font-size:13px;min-height:18px}#budget td.LY{background:#4d4310;color:#ffe680}#budget td.LO{background:#5a3012;color:#ffc79b}
 .gc{position:relative}.gc .gg{position:absolute;right:10px;top:10px;font-style:normal;font-size:11.5px;color:#9fb4c3}
 .fcg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0}.fcg>div{background:#ffffff0a;border-radius:12px;padding:12px 14px}.fcg b{display:block;font-size:26px;color:#8ff0ff;line-height:1.2}.fcg span{font-size:13px;color:#b9d0da;line-height:1.35;display:block;margin-top:4px}@media(max-width:760px){.fcg{grid-template-columns:1fr 1fr}}
+/* H1 analysis button: blinks until the visitor points at it or opens it; steady yellow where the device asks for less motion */
+#bomore:not(.seen){border-color:#ffd23f;box-shadow:0 0 0 1px #ffd23f}@media(prefers-reduced-motion:no-preference){#bomore:not(.seen):not(:hover):not(:focus-visible){animation:h1b 1.3s ease-in-out infinite}@keyframes h1b{0%,100%{background-color:#1a2231;color:#fff;box-shadow:0 0 0 1px #ffd23f}50%{background-color:#ffd23f;color:#10151f;box-shadow:0 0 16px #ffd23f}}}
 </style></head><body>
 <div class="sfm">
 <header style="display:flex;flex-direction:column;gap:10px">
@@ -2010,7 +2012,7 @@ top.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))r
 top.addEventListener('pointermove',e=>{if(d)put(e.clientX-d.x,e.clientY-d.y)});['pointerup','pointercancel'].forEach(n=>top.addEventListener(n,()=>{d=null;top.classList.remove('on')}));
 const back=()=>{unput();moved=false;fit()};top.addEventListener('dblclick',back);let iw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==iw){iw=innerWidth;back();if(!box.hidden)wide()}else if(box.style.top)put(parseFloat(box.style.left),parseFloat(box.style.top))})}
 const hb=mk('button','hxo','See history');hb.type='button';hb.addEventListener('click',()=>{from=hb;show(cur[0]==='!'?'debt':cur);x.focus()});const hint=mk('p','hxt');hint.append('Click any figure to see its history. ',hb);document.querySelector('.tk')?.after(hint);
-{const b=document.getElementById('bomore');if(b)b.addEventListener('click',()=>{from=b;H1.top();show('h1');x.focus()})}
+{const b=document.getElementById('bomore');if(b)b.addEventListener('click',()=>{b.classList.add('seen');from=b;H1.top();show('h1');x.focus()})}
 // graphs and bars in this window move each time it opens or shows something new
 {let sig='';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new MutationObserver(()=>{const t=box.hidden?'':cur+body.textContent;if(t===sig)return;sig=t;if(t&&window.MOVE)window.MOVE(body)}).observe(body,{childList:true})}
 window.HX={M,MAP,show,vals,ST,cur:()=>cur}}
