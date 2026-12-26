@@ -3,7 +3,7 @@
 <head>
 <script>
 // If the browser is showing a saved old copy, load the newest one (once)
-const PAGE_VERSION="1798261941";
+const PAGE_VERSION="1798262745";
 (async()=>{try{if(!/^http/.test(location.protocol))return;const r=await fetch(location.pathname,{cache:'no-store',headers:{Range:'bytes=0-3000'}}),m=(await r.text()).match(/PAGE_VERSION="(\d+)"/),u=new URL(location.href);if(m&&+m[1]>+PAGE_VERSION&&u.searchParams.get('v')!==m[1]){u.searchParams.set('v',m[1]);location.replace(u.href)}}catch(e){}})();
 </script>
 
@@ -2001,6 +2001,8 @@ top.addEventListener('pointermove',e=>{if(d)put(e.clientX-d.x,e.clientY-d.y)});[
 const back=()=>{unput();moved=false;fit()};top.addEventListener('dblclick',back);let iw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==iw){iw=innerWidth;back();if(!box.hidden)wide()}else if(box.style.top)put(parseFloat(box.style.left),parseFloat(box.style.top))})}
 const hb=mk('button','hxo','See history');hb.type='button';hb.addEventListener('click',()=>{from=hb;show(cur[0]==='!'?'debt':cur);x.focus()});const hint=mk('p','hxt');hint.append('Click any figure to see its history. ',hb);document.querySelector('.tk')?.after(hint);
 {const b=document.getElementById('bomore');if(b)b.addEventListener('click',()=>{from=b;H1.top();show('h1');x.focus()})}
+// graphs and bars in this window move each time it opens or shows something new
+{let sig='';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new MutationObserver(()=>{const t=box.hidden?'':cur+body.textContent;if(t===sig)return;sig=t;if(t&&window.MOVE)window.MOVE(body)}).observe(body,{childList:true})}
 window.HX={M,MAP,show,vals,ST,cur:()=>cur}}
 ~LT~/script>
 ~LT~script type="text/x-app">// the exact period behind every figure, shown under its title
