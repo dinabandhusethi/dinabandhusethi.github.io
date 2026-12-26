@@ -3,7 +3,7 @@
 <head>
 <script>
 // If the browser is showing a saved old copy, load the newest one (once)
-const PAGE_VERSION="1798262745";
+const PAGE_VERSION="1798285522";
 (async()=>{try{if(!/^http/.test(location.protocol))return;const r=await fetch(location.pathname,{cache:'no-store',headers:{Range:'bytes=0-3000'}}),m=(await r.text()).match(/PAGE_VERSION="(\d+)"/),u=new URL(location.href);if(m&&+m[1]>+PAGE_VERSION&&u.searchParams.get('v')!==m[1]){u.searchParams.set('v',m[1]);location.replace(u.href)}}catch(e){}})();
 </script>
 
@@ -117,7 +117,7 @@ footer span{margin-right:auto}footer a,footer a:hover{color:#fff}
 </div></section>
 
 <section class="pale"><div class="w sec split">
-<div><h2>Policy work with governments</h2><p>I have prepared 27 study reports for central and state governments and international organisations.</p><a class="more" href="#policy">See all the reports</a></div>
+<div><h2>Policy work with governments</h2><a class="more" href="#policy">See all the reports</a></div>
 <dl>
 <div><dt>Fifteenth Finance Commission</dt><dd>Petroleum tax projections for eighteen states, and tax effort analysis</dd></div>
 <div><dt>UNICEF India</dt><dd>Macroeconomic and fiscal impact of the second wave of Covid-19 in Odisha</dd></div>
