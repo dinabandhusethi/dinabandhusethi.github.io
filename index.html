@@ -3,7 +3,7 @@
 <head>
 <script>
 // If the browser is showing a saved old copy, load the newest one (once)
-const PAGE_VERSION="1798288640";
+const PAGE_VERSION="1798293430";
 (async()=>{try{if(!/^http/.test(location.protocol))return;const r=await fetch(location.pathname,{cache:'no-store',headers:{Range:'bytes=0-3000'}}),m=(await r.text()).match(/PAGE_VERSION="(\d+)"/),u=new URL(location.href);if(m&&+m[1]>+PAGE_VERSION&&u.searchParams.get('v')!==m[1]){u.searchParams.set('v',m[1]);location.replace(u.href)}}catch(e){}})();
 </script>
 
@@ -1816,7 +1816,7 @@ dash.draw('bt_r',el=>{const o=B(),D=Object.keys(o).map(s=>({s,q:o[s].i[cur],g:o[
 ~LT~script type="text/x-app">// H1 = April to September. Three years, from CAG's September files
 {const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},n=v=>v===null||v===undefined||v===''||isNaN(v)?null:+v,mn=s=>String(s).replace('-','−'),f1=d3.format('.1f'),cr=v=>v===null?'–':mn(Math.round(v).toLocaleString('en-IN')),me=()=>dash.params().state,Y=['2024-25','2025-26','2026-27'],{lev,COL,T}=BT,LC=['L0','LY','LO','L2'];
 let O;const all=()=>{if(O)return O;O={};dash.data('h1').data.forEach(r=>{((O[r.state]??={})[r.year]??={})[r.item]={b:n(r.budget),a:n(r.actual),p:null}});
- const z=(i,k,l,f)=>{const v=l.map(q=>i[q]);if(v.some(q=>!q))return;i[k]={b:v.some(q=>q.b===null)?null:f(v.map(q=>q.b)),a:f(v.map(q=>q.a)),p:null}};
+ const z=(i,k,l,f)=>{const v=l.map(q=>i[q]);if(v.some(q=>!q))return;i[k]={b:v.some(q=>q.b===null)?null:f(v.map(q=>q.b)),a:v.some(q=>q.a===null)?null:f(v.map(q=>q.a)),p:null}};
  Y.forEach(y=>{const L=Object.keys(O).filter(s=>O[s][y]);L.forEach(s=>{const i=O[s][y];z(i,'own',['tax','dev'],v=>v[0]-v[1]);if(s==='Bihar'&&i.own)i.own={b:null,a:null,p:null};z(i,'rd',['re','rr'],v=>v[0]-v[1]);z(i,'pd',['fd','int'],v=>v[0]-v[1]);z(i,'orx',['re','int','sal','pen','sub'],v=>v[0]-v[1]-v[2]-v[3]-v[4]);BT.PUR(i,(k,l,f)=>z(i,k,l,f));z(i,'oth',['own','gst','stamp','vat','exc'],v=>v[0]-v[1]-v[2]-v[3]-v[4])});
   // a file with far too little Union tax share is incomplete: figures shown, not coloured, left out of medians
   const u=s=>O[s][y].dev.a/O[s][y].dev.b*100,m=d3.median(L,u);L.forEach(s=>{if(u(s)<m-8){O[s][y].low=1;['rr','tax','dev','fd','rd','pd'].forEach(k=>{if(O[s][y][k])O[s][y][k].x=1})}})});return O};
